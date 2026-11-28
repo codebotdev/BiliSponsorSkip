@@ -138,6 +138,12 @@ class SettingsActivity : AppCompatActivity() {
         private fun createScreen(): PreferenceScreen = preferenceManager.createPreferenceScreen(host).apply {
             addPreference(category("基本功能"))
             addPreference(toggle(SettingsContract.KEY_ENABLED, "启用模块功能", "关闭后仅保留 Hook，不请求片段数据", true))
+            addPreference(toggle(
+                SettingsContract.KEY_APP_AD_BLOCK_ENABLED,
+                "拦截 App 广告",
+                "拦截开屏商业页、播放页/暂停页广告、首页广告标识、视频提及推广、会员活动素材和免流提示。受模块总开关控制，默认关闭。切换影响后续处理，已加载页面请重新打开；首次启用建议重启 B 站。",
+                false,
+            ))
             addPreference(toggle(SettingsContract.KEY_NOTIFY_FOUND, "发现片段时提示", "打开含特殊片段的视频后显示 Toast", true))
             addPreference(toggle(SettingsContract.KEY_NOTIFY_SKIPPED, "执行跳过后提示", "显示跳过的分类和时长", true))
             addPreference(toggle(SettingsContract.KEY_NOTIFY_FETCH_FAILURE, "请求失败时提示", "片段服务器暂时不可用时显示 Toast", false))
@@ -597,6 +603,7 @@ class SettingsActivity : AppCompatActivity() {
         return Bundle().apply {
             putString(SettingsContract.KEY_SERVER_URL, preferences.getString(SettingsContract.KEY_SERVER_URL, ServerConnection.DEFAULT_URL))
             putBoolean(SettingsContract.KEY_ENABLED, preferences.getBoolean(SettingsContract.KEY_ENABLED, true))
+            putBoolean(SettingsContract.KEY_APP_AD_BLOCK_ENABLED, preferences.getBoolean(SettingsContract.KEY_APP_AD_BLOCK_ENABLED, false))
             putBoolean(SettingsContract.KEY_NOTIFY_FOUND, preferences.getBoolean(SettingsContract.KEY_NOTIFY_FOUND, true))
             putBoolean(SettingsContract.KEY_NOTIFY_SKIPPED, preferences.getBoolean(SettingsContract.KEY_NOTIFY_SKIPPED, true))
             putBoolean(SettingsContract.KEY_NOTIFY_FETCH_FAILURE, preferences.getBoolean(SettingsContract.KEY_NOTIFY_FETCH_FAILURE, false))

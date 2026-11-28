@@ -53,6 +53,7 @@ class SettingsSyncReceiver : BroadcastReceiver() {
         val snapshot = defaults.copy(
             serverUrl = ServerConnection.normalize(preferences.getString(SettingsContract.KEY_SERVER_URL, defaults.serverUrl).orEmpty()) ?: defaults.serverUrl,
             enabled = preferences.getBoolean(SettingsContract.KEY_ENABLED, defaults.enabled),
+            appAdBlockEnabled = preferences.getBoolean(SettingsContract.KEY_APP_AD_BLOCK_ENABLED, defaults.appAdBlockEnabled),
             notifyFound = preferences.getBoolean(SettingsContract.KEY_NOTIFY_FOUND, defaults.notifyFound),
             notifySkipped = preferences.getBoolean(SettingsContract.KEY_NOTIFY_SKIPPED, defaults.notifySkipped),
             notifyFetchFailure = preferences.getBoolean(

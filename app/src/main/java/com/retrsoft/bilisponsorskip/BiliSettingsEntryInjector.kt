@@ -188,6 +188,13 @@ private class EmbeddedSettingsDialog(
         body.addView(info("当前使用内嵌设置，配置会保存在此 B 站客户端中。仅在确认框架可用且独立模块已安装时，才会打开完整设置页。"))
         body.addView(section("基本功能"))
         addSwitch(body, SettingsContract.KEY_ENABLED, "启用模块功能", "关闭后仅保留 Hook，不请求片段数据", initial.enabled)
+        addSwitch(
+            body,
+            SettingsContract.KEY_APP_AD_BLOCK_ENABLED,
+            "拦截 App 广告",
+            "拦截开屏商业页、播放页/暂停页广告、首页广告标识、视频提及推广、会员活动素材和免流提示。受模块总开关控制，默认关闭。切换影响后续处理，已加载页面请重新打开；首次启用建议重启 B 站。",
+            initial.appAdBlockEnabled,
+        )
         addSwitch(body, SettingsContract.KEY_NOTIFY_FOUND, "发现片段时提示", "打开含特殊片段的视频后显示 Toast", initial.notifyFound)
         addSwitch(body, SettingsContract.KEY_NOTIFY_SKIPPED, "执行跳过后提示", "显示跳过的分类和时长", initial.notifySkipped)
         addSwitch(body, SettingsContract.KEY_NOTIFY_FETCH_FAILURE, "请求失败时提示", "片段服务器暂时不可用时显示 Toast", initial.notifyFetchFailure)
@@ -321,6 +328,7 @@ private class EmbeddedSettingsDialog(
         val saved = initial.copy(
                 serverUrl = serverUrl,
                 enabled = switch(SettingsContract.KEY_ENABLED),
+                appAdBlockEnabled = switch(SettingsContract.KEY_APP_AD_BLOCK_ENABLED),
                 notifyFound = switch(SettingsContract.KEY_NOTIFY_FOUND),
                 notifySkipped = switch(SettingsContract.KEY_NOTIFY_SKIPPED),
                 notifyFetchFailure = switch(SettingsContract.KEY_NOTIFY_FETCH_FAILURE),

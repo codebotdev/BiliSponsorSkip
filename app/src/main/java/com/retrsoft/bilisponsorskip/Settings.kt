@@ -11,6 +11,7 @@ import de.robv.android.xposed.XSharedPreferences
 internal data class SettingsSnapshot(
     val serverUrl: String = ServerConnection.DEFAULT_URL,
     val enabled: Boolean = true,
+    val appAdBlockEnabled: Boolean = false,
     val notifyFound: Boolean = true,
     val notifySkipped: Boolean = true,
     val notifyFetchFailure: Boolean = false,
@@ -75,6 +76,7 @@ internal class SettingsRepository(
             .putBoolean(MIRROR_READY, true)
             .putString(SettingsContract.KEY_SERVER_URL, snapshot.serverUrl)
             .putBoolean(SettingsContract.KEY_ENABLED, snapshot.enabled)
+            .putBoolean(SettingsContract.KEY_APP_AD_BLOCK_ENABLED, snapshot.appAdBlockEnabled)
             .putBoolean(SettingsContract.KEY_NOTIFY_FOUND, snapshot.notifyFound)
             .putBoolean(SettingsContract.KEY_NOTIFY_SKIPPED, snapshot.notifySkipped)
             .putBoolean(SettingsContract.KEY_NOTIFY_FETCH_FAILURE, snapshot.notifyFetchFailure)
@@ -212,6 +214,7 @@ internal class SettingsRepository(
     ) = SettingsSnapshot(
         serverUrl = ServerConnection.normalize(getString(SettingsContract.KEY_SERVER_URL, ServerConnection.DEFAULT_URL)) ?: ServerConnection.DEFAULT_URL,
         enabled = getBoolean(SettingsContract.KEY_ENABLED, true),
+        appAdBlockEnabled = getBoolean(SettingsContract.KEY_APP_AD_BLOCK_ENABLED, false),
         notifyFound = getBoolean(SettingsContract.KEY_NOTIFY_FOUND, true),
         notifySkipped = getBoolean(SettingsContract.KEY_NOTIFY_SKIPPED, true),
         notifyFetchFailure = getBoolean(SettingsContract.KEY_NOTIFY_FETCH_FAILURE, false),
@@ -261,6 +264,7 @@ internal object SettingsContract {
     const val MODULE_PACKAGE = "com.retrsoft.bilisponsorskip"
     const val KEY_SERVER_URL = "server_url"
     const val KEY_ENABLED = "enabled"
+    const val KEY_APP_AD_BLOCK_ENABLED = "app_ad_block_enabled"
     const val KEY_AUTO_SKIP = "auto_skip"
     const val KEY_NOTIFY_FOUND = "notify_found"
     const val KEY_NOTIFY_SKIPPED = "notify_skipped"
@@ -339,6 +343,7 @@ internal object SettingsContract {
     fun settingsBundle(snapshot: SettingsSnapshot) = Bundle().apply {
         putString(KEY_SERVER_URL, snapshot.serverUrl)
         putBoolean(KEY_ENABLED, snapshot.enabled)
+        putBoolean(KEY_APP_AD_BLOCK_ENABLED, snapshot.appAdBlockEnabled)
         putBoolean(KEY_NOTIFY_FOUND, snapshot.notifyFound)
         putBoolean(KEY_NOTIFY_SKIPPED, snapshot.notifySkipped)
         putBoolean(KEY_NOTIFY_FETCH_FAILURE, snapshot.notifyFetchFailure)
@@ -357,6 +362,7 @@ internal object SettingsContract {
 
     val BOOLEAN_SETTING_KEYS = listOf(
         KEY_ENABLED,
+        KEY_APP_AD_BLOCK_ENABLED,
         KEY_NOTIFY_FOUND,
         KEY_NOTIFY_SKIPPED,
         KEY_NOTIFY_FETCH_FAILURE,

@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.Application
 import android.app.Instrumentation
 import android.os.Bundle
+import com.retrsoft.bilisponsorskip.adblock.AppAdBlocker
 import de.robv.android.xposed.IXposedHookLoadPackage
 import de.robv.android.xposed.IXposedHookZygoteInit
 import de.robv.android.xposed.XC_MethodHook
@@ -84,6 +85,9 @@ class XposedInit : IXposedHookLoadPackage, IXposedHookZygoteInit {
     ) {
         Log.d("initializing for ${lpparam.packageName} (${lpparam.appInfo.sourceDir})")
         val settings = SettingsRepository(application, loadedModulePath)
+        val appAdBlocker = AppAdBlocker(application, lpparam.classLoader, settings)
+        runCatching { appAdBlocker.installFixedHooks() }
+            .onFailure { Log.e("failed to install fixed app-ad hooks", it) }
         val controller = SkipController(
             settings = settings,
             localStatsStore = LocalSkipStatsStore(application),
@@ -125,6 +129,8 @@ class XposedInit : IXposedHookLoadPackage, IXposedHookZygoteInit {
             }.onFailure {
                 controller.reportPlayerFailure("Hook 安装", it)
             }
+            runCatching { appAdBlocker.installResolvedHooks() }
+                .onFailure { Log.e("failed to install resolved app-ad hooks", it) }
         }, "BiliSponsorSkip-dex").apply { isDaemon = true }.start()
     }
 
